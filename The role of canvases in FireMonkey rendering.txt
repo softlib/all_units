@@ -1,0 +1,19 @@
+The role of canvases in FireMonkey rendering
+
+https://parnassus.co/firemonkey-canvas-classes-and-a-bugfix-to-speed-up-your-apps/
+
+FireMonkey is a cross-platform UI toolkit（FireMonkey是一个跨平台的UI工具套件）. 
+As such it needs to be able to render everything onscreen independent of the underlying graphics framework – it needs one API you and I can code against that runs on Windows and OSX and iOS and Android.
+It achieves this by using a variety of different canvas classes（它使用各种不同的画布类来实现它）.  
+That is, when you access a TCanvas such as Form.Canvas or TBitmap.Canvas, （这就是说，当你访问一个TCanvas（如Form.Canvas或TBitmap.Canvas）的时候，）
+due to the wonderfulness of polymorphism the actual class you are using can vary widely.  
+
+Here are the possibilities:
+TCanvasGDIPlus (Windows)
+TCanvasD2D (Windows)
+TCanvasGpu (Windows)
+TCanvasQuartz (OSX)
+TCanvasQuartz (iOS, implementation appears independent of the OSX class with the same name)
+At least one more for Android in XE5+（至少是XE5以上中的Android）.
+
+Let’s write off the platforms that only have a single canvas implementation – OSX, iOS, and probably Android. (I don’t have XE5 and googling didn’t show much about the underlying code.) If you’re using one of those platforms, you are by default testing using the only canvas class and this is a non-issue. But that leaves three possible canvas classes that your app could end up using on Windows. (Even if you know about the Direct2D and GDI+ canvases, I bet you didn’t know about the ‘GPU’ canvas. I sure didn’t.)
